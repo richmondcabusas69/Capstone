@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            width: 100%;
+            height: 109vh;
+            background: linear-gradient(to top, rgba(0,0,0,0.5)50%, rgba(0,0,0,0.5)50%), url(img.jpg);
+            background-position: center;
+            background-size: cover;
+        }
+        
+        .container {
+            align-content: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2.5em;
+        }
+        
+        .form-section {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .form-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+        
+        label {
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+        
+        input, select {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        
+        button {
+            padding: 12px 30px;
+            background-color: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background-color: #764ba2;
+            transform: translateY(-2px);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .table-section {
+            margin-top: 30px;
+        }
+        
+        .table-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+        
+        thead {
+            background-color: #667eea;
+            color: white;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .delete-btn {
+            background-color: #dc3545;
+            padding: 8px 15px;
+            font-size: 0.9em;
+            margin: 0;
+        }
+        
+        .delete-btn:hover {
+            background-color: #c82333;
+        }
+        
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 1.1em;
+        }
+        
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+            border-left: 5px solid #28a745;
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            th, td {
+                padding: 10px 5px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Student Information Management</h1>
+        
+        <div class="success-message" id="successMessage">Student added successfully!</div>
+        
+        <div class="form-section">
+            <h2>Add New Student</h2>
+            <form id="studentForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="studentId">Student ID *</label>
+                        <input type="text" id="studentId" name="studentId" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="studentName">Name *</label>
+                        <input type="text" id="studentName" name="studentName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="studentMajor">Major *</label>
+                        <input type="text" id="studentMajor" name="studentMajor" placeholder="e.g., Computer Science" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="schoolYear">School Year *</label>
+                        <select id="schoolYear" name="schoolYear" required>
+                            <option value="">-- Select Year --</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group full">
+                        <label for="birthdate">Birth Date *</label>
+                        <input type="date" id="birthdate" name="birthdate" required>
+                    </div>
+                </div>
+                
+                <button type="submit">Add Student</button>
+            </form>
+        </div>
+        
+        <div class="table-section">
+            <h2>Student List</h2>
+            <table id="studentTable">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Major</th>
+                        <th>School Year</th>
+                        <th>Birth Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                    <tr><td colspan="6" class="empty-message">No students added yet. Add one to get started!</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script>
+        // Load students from local storage
+        function loadStudents() {
+            const students = JSON.parse(localStorage.getItem('students')) || [];
+            return students;
+        }
+        
+        // Save students to local storage
+        function saveStudents(students) {
+            localStorage.setItem('students', JSON.stringify(students));
+        }
+        
+        // Display all students
+        function displayStudents() {
+            const students = loadStudents();
+            const tableBody = document.getElementById('studentTableBody');
+            
+            if (students.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="6" class="empty-message">No students added yet. Add one to get started!</td></tr>';
+                return;
+            }
+            
+            tableBody.innerHTML = students.map((student, index) => `
+                <tr>
+                    <td>${student.studentId}</td>
+                    <td>${student.studentName}</td>
+                    <td>${student.studentMajor}</td>
+                    <td>${student.schoolYear}</td>
+                    <td>${new Date(student.birthdate).toLocaleDateString()}</td>
+                    <td>
+                        <button class="delete-btn" onclick="deleteStudent(${index})">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // Add student
+        document.getElementById('studentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newStudent = {
+                studentId: document.getElementById('studentId').value,
+                studentName: document.getElementById('studentName').value,
+                studentMajor: document.getElementById('studentMajor').value,
+                schoolYear: document.getElementById('schoolYear').value,
+                birthdate: document.getElementById('birthdate').value
+            };
+            
+            const students = loadStudents();
+            
+            // Check if student ID already exists
+            if (students.some(s => s.studentId === newStudent.studentId)) {
+                alert('Student ID already exists! Please use a different ID.');
+                return;
+            }
+            
+            students.push(newStudent);
+            saveStudents(students);
+            
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.style.display = 'block';
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 3000);
+            
+            // Clear form
+            this.reset();
+            document.getElementById('schoolYear').value = '';
+            
+            // Refresh display
+            displayStudents();
+        });
+        
+        // Delete student
+        function deleteStudent(index) {
+            if (confirm('Are you sure you want to delete this student?')) {
+                let students = loadStudents();
+                students.splice(index, 1);
+                saveStudents(students);
+                displayStudents();
+            }
+        }
+        
+        // Initial display
+        displayStudents();
+    </script>
+</body>
+</html>
